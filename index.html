@@ -331,10 +331,10 @@ svg [data-step]:hover rect{filter:drop-shadow(0 6px 10px rgba(41,41,41,.15))}
   <img class="logo" data-logo alt="">
   <div class="kicker">Processo<span class="badge-int">INTERATIVO</span></div>
   <h2 id="procTitle">4 áreas, 9 passagens de bastão e 2 esperas do cliente em série</h2>
-  <div class="body" style="flex-direction:column;gap:8px">
-    <div class="filters" id="procTgl"><span class="fgroup">Fluxo <button class="chip on" data-proc="asis">Hoje</button><button class="chip" data-proc="tobe">Proposta</button></span><span class="small muted">Clique numa etapa para ver os detalhes</span></div>
-    <svg id="swim" viewBox="0 0 1160 410" style="width:100%;height:auto"></svg>
-    <div class="detail" id="procDetail">Clique numa etapa do fluxo.</div>
+  <div class="body" style="flex-direction:column;gap:8px;margin-top:20px">
+    <div class="filters" id="procTgl"><span class="fgroup">Fluxo <button class="chip on" data-proc="asis">Hoje</button><button class="chip" data-proc="tobe">Proposta</button></span><span class="small muted">Alterne entre o fluxo atual e o proposto; clique nas etapas</span></div>
+    <svg id="swim" viewBox="0 0 1136 380" style="width:100%;height:auto;flex:none"></svg>
+    <div class="detail" id="procDetail" style="min-height:0;padding:10px 16px"></div>
   </div>
   <div class="foot"><span>Fonte: descrição do processo no case</span><span data-n></span></div>
 </section>
@@ -767,28 +767,49 @@ document.getElementById('k-med').textContent=fmt(allConvMed)+'h';
              [0,['Aceita','o termo'],1,'<b>M7.</b> Lembrete automático se parar. Única espera relevante que sobra.'],
              [1,['Libera a','1ª aplicação'],0,'<b>M6.</b> Liberação automática logo após o aceite.']],
       loop:false}};
-  const W=104,H=62,lx=120;
-  function draw(k){const F=FLOWS[k];clear(s);ttl.textContent=F.title;det.innerHTML='Clique numa etapa do fluxo.';
-    const n=F.lanes.length,LH=Math.min(96,400/n),y0=4,cy=l=>y0+l*LH+LH/2;
-    F.lanes.forEach((nm,i)=>{el('rect',{x:0,y:y0+i*LH,width:1160,height:LH,fill:i%2?'#fff':'#F6F8F7'},s);el('text',{x:14,y:y0+i*LH+LH/2+5,'font-size':14,'font-weight':650,fill:nm.startsWith('Robô')?C.brandText||C.dark:C.dark},s,nm)});
-    el('line',{x1:lx,x2:lx,y1:y0,y2:y0+n*LH,stroke:C.line},s);
+
+  const cv=R.filter(r=>r.st===0),bm=[mean(cv.map(r=>r.cad)),mean(cv.map(r=>r.q-r.cad)),mean(cv.map(r=>r.t-r.q)),mean(cv.map(r=>r.ap-r.t))];
+  const md=median(R.filter(r=>r.div===1).map(r=>r.cad)),t1=.2*md+.8*1;
+  const cum=a=>a.reduce((o,v,i)=>(o.push((o[i-1]||0)+v),o),[]);
+  const CA=cum(bm),CT=cum([t1,4,24,0.5]);
+  const MS={asis:[[0,'0h','início'],[1,fmt(CA[0])+'h','cadastro'],[3,fmt(CA[1])+'h','questionário'],[7,fmt(CA[2])+'h','termo aceito'],[8,fmt(CA[3])+'h','1ª aplicação']],
+            tobe:[[0,'0h','início'],[1,'~'+fmt(CT[0])+'h','validado'],[4,'~'+fmt(CT[1])+'h','KYC'],[6,'~'+fmt(CT[2])+'h','termo aceito'],[7,'~'+fmt(CT[3])+'h','1ª aplicação']]};
+  const SUM={asis:`<b>Hoje:</b> 9 passagens de bastão entre 4 áreas e ~${fmt(CA[3])}h em média até a 1ª aplicação. 60% dos casos voltam para correção por e-mail. Clique numa etapa para ver o detalhe.`,
+             tobe:`<b>Proposta:</b> o robô faz 4 das 8 etapas, 24/7; pessoas entram só em exceções e na decisão de KYC. ~${fmt(CT[3])}h em média até a 1ª aplicação. Clique numa etapa para ver o detalhe.`};
+  const lx=136,W=100;
+  function draw(k){const F=FLOWS[k];clear(s);ttl.textContent=F.title;det.innerHTML=SUM[k];
+    const n=F.lanes.length,LH=k==='asis'?68:58,H=k==='asis'?62:54,y0=12,cy=l=>y0+l*LH+LH/2,bottom=y0+n*LH;
+    F.lanes.forEach((nm,i)=>{const robo=nm.startsWith('Robô');el('rect',{x:0,y:y0+i*LH,width:1136,height:LH,fill:i%2?'#fff':'#F6F8F7'},s);
+      el('rect',{x:0,y:y0+i*LH+6,width:4,height:LH-12,fill:robo?C.brand:C.dark},s);
+      el('text',{x:16,y:y0+i*LH+LH/2+5,'font-size':14,'font-weight':700,fill:C.dark},s,nm)});
+    el('line',{x1:lx-8,x2:lx-8,y1:y0,y2:bottom,stroke:C.line},s);
     const defs=el('defs',{},s);[['ar',C.muted],['ar2',C.alert]].forEach(m=>{const mk=el('marker',{id:m[0],viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'},defs);el('path',{d:'M0 0L10 5L0 10z',fill:m[1]},mk)});
-    let xs;
-    if(k==='asis'){xs=F.steps.map((_,i)=>lx+66+i*114);
-      for(let i=0;i<F.steps.length-1;i++){const a=F.steps[i],b=F.steps[i+1];const x1=xs[i]+W/2,x2=xs[i+1]-W/2,xm=(x1+x2)/2;el('path',{d:`M${x1} ${cy(a[0])}H${xm}V${cy(b[0])}H${x2}`,fill:'none',stroke:C.muted,'stroke-width':1.2,'marker-end':'url(#ar)'},s)}
-      el('path',{d:`M${xs[1]} ${cy(1)-H/2}V${cy(0)+H/2+14}H${xs[0]}V${cy(0)+H/2}`,fill:'none',stroke:C.alert,'stroke-width':1.4,'stroke-dasharray':'5 4','marker-end':'url(#ar2)'},s);
-      el('text',{x:xs[0]+W/2+18,y:cy(0)+H/2+10,'font-size':11.5,fill:C.alert,'font-weight':600},s,'60% volta');
-    }else{const X=[lx+70,lx+230,lx+390,lx+390,lx+560,lx+720,lx+880,lx+1000];xs=X;
+    let xs;const line={fill:'none',stroke:'#8C9590','stroke-width':1.5,'marker-end':'url(#ar)'};
+    if(k==='asis'){const sp=(1136-lx-W-14)/8;xs=F.steps.map((_,i)=>lx+W/2+6+i*sp);
+      for(let i=0;i<F.steps.length-1;i++){const a=F.steps[i],b=F.steps[i+1];const x1=xs[i]+W/2,x2=xs[i+1]-W/2,xm=(x1+x2)/2;el('path',Object.assign({d:`M${x1} ${cy(a[0])}H${xm}V${cy(b[0])}H${x2}`},line),s)}
+      el('path',{d:`M${xs[1]} ${cy(1)-H/2}V${cy(0)+H/2+16}H${xs[0]}V${cy(0)+H/2}`,fill:'none',stroke:C.alert,'stroke-width':1.6,'stroke-dasharray':'5 4','marker-end':'url(#ar2)'},s);
+      el('text',{x:xs[0]-W/2,y:cy(0)+H/2+32,'font-size':12,fill:C.alert,'font-weight':700},s,'60% volta');
+    }else{const X=[lx+56,lx+200,lx+350,lx+350,lx+510,lx+660,lx+800,lx+930];xs=X;
       const P=(i,j)=>{const a=F.steps[i],b=F.steps[j];const x1=X[i]+W/2,x2=X[j]-W/2,xm=(x1+x2)/2;return `M${x1} ${cy(a[0])}H${xm}V${cy(b[0])}H${x2}`};
-      [[0,1],[4,5],[5,6],[6,7]].forEach(q=>el('path',{d:P(q[0],q[1]),fill:'none',stroke:C.muted,'stroke-width':1.2,'marker-end':'url(#ar)'},s));
-      el('path',{d:`M${X[1]+W/2} ${cy(1)}H${X[4]-W/2-30}V${cy(4)}H${X[4]-W/2}`,fill:'none',stroke:C.muted,'stroke-width':1.2,'marker-end':'url(#ar)'},s);
-      [2,3].forEach(j=>el('path',{d:`M${X[1]} ${cy(1)+H/2}V${cy(F.steps[j][0])}H${X[j]-W/2}`,fill:'none',stroke:C.muted,'stroke-width':1.2,'stroke-dasharray':'4 4','marker-end':'url(#ar)'},s));
-      el('text',{x:X[1]+8,y:cy(2)-10,'font-size':11.5,fill:C.muted},s,'exceção');
+      [[0,1],[4,5],[5,6],[6,7]].forEach(q=>el('path',Object.assign({d:P(q[0],q[1])},line),s));
+      el('path',Object.assign({d:`M${X[1]+W/2} ${cy(1)}H${X[4]-W/2-24}V${cy(4)}H${X[4]-W/2}`},line),s);
+      [2,3].forEach(j=>el('path',{d:`M${X[1]} ${cy(1)+H/2}V${cy(F.steps[j][0])}H${X[j]-W/2}`,fill:'none',stroke:'#8C9590','stroke-width':1.4,'stroke-dasharray':'4 4','marker-end':'url(#ar)'},s));
+      el('text',{x:X[1]+8,y:cy(2)-12,'font-size':12,fill:C.muted},s,'exceção');
     }
+    let sel=null;
     F.steps.forEach((st,i)=>{const w=st[2],robo=F.lanes[st[0]].startsWith('Robô'),exc=st[4];const g=el('g',{'data-step':i},s);
-      el('rect',{x:xs[i]-W/2,y:cy(st[0])-H/2,width:W,height:H,rx:4,fill:w?C.alertSoft:(robo?C.soft:'#fff'),stroke:w?C.alert:(robo?C.dark:C.grey),'stroke-width':w||robo?1.6:1.2,'stroke-dasharray':exc?'4 3':'none'},g);
-      const nn=st[1].length;lines(g,xs[i],cy(st[0])-(nn-1)*7.5+4,st[1],{'font-size':12,'text-anchor':'middle',fill:C.ink});
-      g.addEventListener('click',()=>{det.innerHTML=st[3];s.querySelectorAll('[data-step] rect').forEach(r=>r.setAttribute('stroke-width',r.parentNode===g?3:(r.getAttribute('stroke')===C.grey?1.2:1.6)))})});
+      const r=el('rect',{x:xs[i]-W/2,y:cy(st[0])-H/2,width:W,height:H,rx:4,fill:w?C.alertSoft:(robo?C.soft:'#fff'),stroke:w?C.alert:(robo?C.dark:'#B9C1BD'),'stroke-width':w||robo?1.6:1.2,'stroke-dasharray':exc?'4 3':'none'},g);
+      el('circle',{cx:xs[i]-W/2+2,cy:cy(st[0])-H/2+2,r:10,fill:w?C.alert:C.dark},g);
+      el('text',{x:xs[i]-W/2+2,y:cy(st[0])-H/2+6,'font-size':11,'font-weight':800,'text-anchor':'middle',fill:'#fff'},g,String(i+1));
+      const nn=st[1].length;lines(g,xs[i],cy(st[0])-(nn-1)*7.5+4.5,st[1],{'font-size':12.5,'text-anchor':'middle',fill:C.ink},15);
+      g.addEventListener('click',()=>{det.innerHTML=`<b>Etapa ${i+1}.</b> `+st[3];if(sel)sel.setAttribute('stroke-width',sel.dataset.sw);r.dataset.sw=r.getAttribute('stroke-width');r.setAttribute('stroke-width',3);sel=r})});
+    // linha do tempo
+    const ty=bottom+34;el('text',{x:16,y:ty+5,'font-size':12,'font-weight':700,fill:C.muted},s,'HORAS ACUMULADAS');
+    const ms=MS[k];el('line',{x1:xs[ms[0][0]],x2:xs[ms.at(-1)[0]],y1:ty,y2:ty,stroke:k==='asis'?C.alert:C.brand,'stroke-width':3},s);
+    ms.forEach((m,j)=>{const x=xs[m[0]],last=j===ms.length-1;el('line',{x1:x,x2:x,y1:bottom,y2:ty,stroke:'#D5DBD8','stroke-dasharray':'2 3'},s);
+      el('circle',{cx:x,cy:ty,r:last?8:6,fill:last?(k==='asis'?C.alert:C.brand):'#fff',stroke:k==='asis'?C.alert:C.dark,'stroke-width':2},s);
+      el('text',{x,y:ty+25,'font-size':last?17:14,'font-weight':800,'text-anchor':'middle',fill:last&&k==='asis'?C.alert:C.dark},s,m[1]);
+      el('text',{x,y:ty+40,'font-size':11.5,'text-anchor':'middle',fill:C.muted},s,m[2])});
   }
   document.querySelectorAll('[data-proc]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-proc]').forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.proc)});
   draw('asis');
