@@ -315,6 +315,20 @@ th{border-bottom:2px solid #CFD6D2!important}
 .mcard.hl .mhow{color:var(--muted)!important}.mcard.hl .mhow:before{color:var(--brand-dark)!important}
 .mcard.hl .matk{background:var(--alert-soft)!important;color:var(--alert)!important}
 </style>
+<style>
+.dcard{position:relative;background:#FAFBFA;border:1px solid #E4E8E6;border-top:4px solid #C9D0CC;padding:14px 16px;display:flex;flex-direction:column;gap:4px;transition:transform .2s ease,box-shadow .2s ease}
+.dcard:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(41,41,41,.10)}
+.dcard.da{border-top-color:var(--alert)}
+.dcat{align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.dcard.da .dcat{color:var(--alert)}
+.dbig{font-family:'ManropeE',sans-serif;font-weight:800;font-size:34px;letter-spacing:-.03em;line-height:1.05;color:var(--brand-dark)}
+.dcard.da .dbig{color:var(--alert)}
+.dev{font-size:12.5px;color:var(--muted);line-height:1.4}
+.dcard h4{font-family:'ManropeE',sans-serif;font-size:15.5px;font-weight:800;color:var(--brand-dark);line-height:1.3;margin-top:8px;flex:1}
+.dgo{align-self:flex-start;margin-top:8px;background:var(--brand-soft);border:1px solid #D3EDA4;color:var(--brand-text);font-family:inherit;font-weight:700;font-size:12px;padding:4px 9px;border-radius:3px;cursor:pointer;transition:background .15s}
+.dgo:hover{background:#E2F4C4}
+@media print{.dgo{pointer-events:none}}
+</style>
 </head>
 <body>
 <div id="progress"></div>
@@ -397,22 +411,59 @@ th{border-bottom:2px solid #CFD6D2!important}
   <img class="logo" data-logo alt="">
   <div class="kicker">Q1 · Defeitos e gargalos</div>
   <h2>O tempo se perde nas esperas; os leads, no retrabalho da correção</h2>
-  <div class="body">
-    <table>
-      <thead><tr><th style="width:150px">Tipo</th><th>Defeito</th><th style="width:400px">Evidência</th></tr></thead>
-      <tbody>
-        <tr><td><span class="tag a">Retrabalho</span></td><td>Nenhuma validação na captura: documento ilegível ou incompleto só é visto horas depois</td><td>60% de divergência; 168 abandonos na correção</td></tr>
-        <tr><td><span class="tag a">Retrabalho</span></td><td>Site perde os dados se a rede cai ou o cliente sai da página</td><td>39 reinícios (7% do site); cadastro leva 39h vs 15h</td></tr>
-        <tr><td><span class="tag a">Espera</span></td><td>Correções lidas só às 8h e às 18h; atendimento só em dias úteis, das 8h às 18h</td><td>Com divergência: 20h até cadastro vs 2h sem. Pedidos de quarta a sexta: ~115h até aplicar vs ~68h</td></tr>
-        <tr><td><span class="tag">Processamento extra</span></td><td>E-mail como fila (ordenar, buscar original, apagar) e redigitação na XPTO</td><td>~11 min por caso só em manuseio e digitação</td></tr>
-        <tr><td><span class="tag">Sequência</span></td><td>Questionário liberado só após o cadastro; KYC espera o perfil e roda em lote diário</td><td>82 abandonos no questionário; ~35h entre questionário e termo aceito</td></tr>
-        <tr><td><span class="tag">Gargalo</span></td><td>Vendedor faz avisos e liberações que poderiam ser automáticos</td><td>19h de espera média por uma tarefa de 5 min após o aceite</td></tr>
-        <tr><td><span class="tag g">Risco</span></td><td>Dados pessoais circulam em e-mail pessoal; contato por telefone e WhatsApp fora dos canais oficiais</td><td>Sem rastreio; exposição à LGPD</td></tr>
-        <tr><td><span class="tag g">Gestão</span></td><td>Promessa de 24h sem medição; Comercial e Risco com uma pessoa cada</td><td>Sem SLA, sem indicador, ponto único de falha</td></tr>
-      </tbody>
-    </table>
+  <div class="body" style="flex-direction:column">
+    <div class="mgrid">
+      <div class="dcard da">
+        <span class="dcat">Retrabalho</span>
+        <div class="dbig">60%</div><div class="dev">dos pedidos voltam por divergência; 168 abandonos</div>
+        <h4>Sem validação na captura</h4>
+        <button class="dgo" onclick="show(11)">Resolve: M1 →</button>
+      </div>
+      <div class="dcard da">
+        <span class="dcat">Retrabalho</span>
+        <div class="dbig">39</div><div class="dev">reinícios; o cadastro leva 39h vs 15h</div>
+        <h4>Site perde os dados</h4>
+        <button class="dgo" onclick="show(11)">Resolve: M2 →</button>
+      </div>
+      <div class="dcard da">
+        <span class="dcat">Espera</span>
+        <div class="dbig">20h</div><div class="dev">até o cadastro com divergência (2h sem)</div>
+        <h4>Correções lidas só 2x/dia, em dias úteis</h4>
+        <button class="dgo" onclick="show(11)">Resolve: M1 · M3 →</button>
+      </div>
+      <div class="dcard dn">
+        <span class="dcat">Processamento extra</span>
+        <div class="dbig">~11 min</div><div class="dev">por caso só manuseando e-mail e digitando</div>
+        <h4>E-mail como fila e redigitação na XPTO</h4>
+        <button class="dgo" onclick="show(11)">Resolve: M3 →</button>
+      </div>
+      <div class="dcard dn">
+        <span class="dcat">Sequência</span>
+        <div class="dbig">82</div><div class="dev">abandonos no questionário; ~35h até o termo</div>
+        <h4>Questionário e KYC em série, não em paralelo</h4>
+        <button class="dgo" onclick="show(11)">Resolve: M4 · M5 →</button>
+      </div>
+      <div class="dcard dn">
+        <span class="dcat">Gargalo</span>
+        <div class="dbig">19h</div><div class="dev">de espera por uma tarefa de 5 min</div>
+        <h4>Vendedor faz avisos e liberações manuais</h4>
+        <button class="dgo" onclick="show(11)">Resolve: M6 →</button>
+      </div>
+      <div class="dcard dg">
+        <span class="dcat">Risco</span>
+        <div class="dbig">LGPD</div><div class="dev">sem rastreio e fora dos canais oficiais</div>
+        <h4>Dados em e-mail pessoal e WhatsApp</h4>
+        <button class="dgo" onclick="show(11)">Resolve: M3 →</button>
+      </div>
+      <div class="dcard dg">
+        <span class="dcat">Gestão</span>
+        <div class="dbig">0</div><div class="dev">indicadores hoje; Comercial e Risco sem backup</div>
+        <h4>Sem SLA, sem indicador, uma pessoa por área</h4>
+        <button class="dgo" onclick="show(11)">Resolve: M8 →</button>
+      </div>
+    </div>
   </div>
-  <div class="foot"><span>Evidências: base de 1.000 solicitações e enunciado do case</span><span data-n></span></div>
+  <div class="foot"><span>Evidências: base de 1.000 solicitações e enunciado do case · clique em "Resolve" para ver a melhoria</span><span data-n></span></div>
 </section>
 
 <!-- 6 CAPACIDADE -->
