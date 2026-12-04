@@ -284,6 +284,18 @@ svg [data-step]:hover rect{filter:drop-shadow(0 6px 10px rgba(41,41,41,.15))}
 .mgo:hover{filter:brightness(1.07)}
 @media print{.mgo{display:none}}
 </style>
+<style>
+.fgroup{display:inline-flex;align-items:center;gap:10px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.seg{display:inline-flex;background:#EEF1EF;border-radius:8px;padding:3px;gap:2px}
+.seg .chip{border:0;background:transparent;border-radius:6px;padding:6px 14px;font-size:13px;font-weight:600;color:#5F6B66;letter-spacing:0;text-transform:none;position:relative;transition:background .18s,color .18s,box-shadow .18s}
+.seg .chip:hover{color:var(--brand-dark);background:rgba(255,255,255,.55)}
+.seg .chip.on{background:#fff;color:var(--brand-dark);box-shadow:0 1px 3px rgba(41,41,41,.16),0 0 0 1px rgba(41,41,41,.04)}
+.seg .chip.on:after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--brand)}
+.filters{gap:28px}
+.freset{border:0;background:none;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--alert);cursor:pointer;padding:6px 4px;visibility:hidden}
+.freset.show{visibility:visible}
+.freset:hover{text-decoration:underline}
+</style>
 </head>
 <body>
 <div id="progress"></div>
@@ -417,6 +429,7 @@ svg [data-step]:hover rect{filter:drop-shadow(0 6px 10px rgba(41,41,41,.15))}
       <span class="fgroup">Canal <button class="chip on" data-f="canal" data-v="">Todos</button><button class="chip" data-f="canal" data-v="0">Site</button><button class="chip" data-f="canal" data-v="1">App</button></span>
       <span class="fgroup">Horário <button class="chip on" data-f="fora" data-v="">Todos</button><button class="chip" data-f="fora" data-v="0">Dentro</button><button class="chip" data-f="fora" data-v="1">Fora</button></span>
       <span class="fgroup">Divergência <button class="chip on" data-f="div" data-v="">Todos</button><button class="chip" data-f="div" data-v="1">Sim</button><button class="chip" data-f="div" data-v="0">Não</button></span>
+      <button class="freset" id="funReset">✕ Limpar filtros</button>
     </div>
     <svg id="funnel" viewBox="0 0 1150 380" style="width:100%;height:auto"></svg>
   </div>
@@ -915,9 +928,10 @@ document.getElementById('k-med').textContent=fmt(allConvMed)+'h';
     });
     el('text',{x:880,y:8,'font-size':12,fill:C.muted,'font-weight':600},s,'PERDIDOS NA PASSAGEM');
     const pre=c[0]-c[1],lost=c[0]-c[5];
-    document.getElementById('funTitle').textContent=(F.canal+F.fora+F.div==='')?`Convertemos ${pct(c[5]/c[0],0)} e perdemos ${fmt(pre)} leads antes mesmo do cadastro`:`Neste recorte: ${pct(c[5]/c[0],0)} de conversão, ${fmt(lost)} de ${fmt(c[0])} perdidos, ${pct(lost?pre/lost:0,0)} deles antes do cadastro`;
+    document.getElementById('funReset').classList.toggle('show',F.canal+F.fora+F.div!=='');document.getElementById('funTitle').textContent=(F.canal+F.fora+F.div==='')?`Convertemos ${pct(c[5]/c[0],0)} e perdemos ${fmt(pre)} leads antes mesmo do cadastro`:`Neste recorte: ${pct(c[5]/c[0],0)} convertem; ${pct(lost?pre/lost:0,0)} das perdas antes do cadastro`;
   }
-  document.querySelectorAll('#funFilters .chip').forEach(b=>b.onclick=()=>{F[b.dataset.f]=b.dataset.v;document.querySelectorAll(`#funFilters [data-f=${b.dataset.f}]`).forEach(x=>x.classList.toggle('on',x===b));draw()});draw();
+  document.querySelectorAll('#funFilters .chip').forEach(b=>b.onclick=()=>{F[b.dataset.f]=b.dataset.v;document.querySelectorAll(`#funFilters [data-f=${b.dataset.f}]`).forEach(x=>x.classList.toggle('on',x===b));draw()});
+  document.getElementById('funReset').onclick=()=>{F.canal=F.fora=F.div='';document.querySelectorAll('#funFilters .chip').forEach(x=>x.classList.toggle('on',x.dataset.v===''));draw()};draw();
 })();
 
 // ===== Tempo por trecho =====
@@ -1105,6 +1119,7 @@ document.getElementById('k-med').textContent=fmt(allConvMed)+'h';
 })();
 
 // ===== Navegação =====
+document.querySelectorAll('.fgroup').forEach(g=>{const bs=[...g.querySelectorAll('.chip')];if(!bs.length)return;const w=document.createElement('span');w.className='seg';bs[0].before(w);bs.forEach(x=>w.appendChild(x))});
 const slides=[...document.querySelectorAll('.slide')];let cur=0;
 slides.forEach((s,i)=>{const n=s.querySelector('[data-n]');if(n)n.textContent=(i+1)+' / '+slides.length});
 const SEC={'Resumo executivo':0,'O problema e a meta':0,'Processo atual':1,'Defeitos e gargalos (Q1)':1,'Capacidade (Q2)':1,'Funil (Q8)':1,'Onde o tempo vai':1,'Fatores (Q9)':1,'Volume e canais':1,'Leitura crítica da base':1,'Melhorias (Q3)':2,'Priorização (Q4)':2,'Quanto vale resolver a entrada':2,'Automação da M1 (Q5)':2,'Dados, riscos e medição (Q5)':2,'PDCA':3,'Gestão de rotina (Q6)':3,'Comunicação (Q7)':3,'Resultado esperado':3,'Uso de IA':4,'Anexo: premissas e método':4};
