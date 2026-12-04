@@ -566,23 +566,16 @@ td:first-child,th:first-child{padding-left:0}
   <img class="logo" data-logo alt="">
   <div class="kicker">Q6 · Gestão de rotina</div>
   <h2>Kanban no lugar do e-mail: fila visível, com limite e prazo</h2>
-  <div class="body" style="flex-direction:column;gap:14px">
-    <svg id="kanban" viewBox="0 0 1150 270" style="width:100%;height:auto"></svg>
-    <div style="display:flex;gap:20px">
-      <div style="flex:1.2">
-        <table>
-          <thead><tr><th>Rito</th><th>Frequência</th><th>Pauta</th></tr></thead>
-          <tbody>
-            <tr><td><b>Daily no quadro</b></td><td>Diária, 15 min</td><td>Cards vermelhos, colunas no limite de WIP, bloqueios</td></tr>
-            <tr><td><b>Indicadores</b></td><td>Semanal, 30 min</td><td>Funil, tempo por etapa (mediana e p90), casos em andamento</td></tr>
-            <tr><td><b>Comitê</b></td><td>Mensal</td><td>Meta de -60%, conversão, Check do ciclo PDCA</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="card" style="flex:1"><h3>Regras do quadro</h3><p class="small" style="font-size:13.5px">Coluna no limite de WIP: ninguém puxa trabalho novo, ajuda a destravar. Card acima do SLA fica vermelho e gera alerta. Desvio recorrente vira análise de causa (5 porquês). Backup treinado para Comercial e Risco.</p></div>
+  <div class="body" style="flex-direction:column;gap:22px">
+    <svg id="kanban" viewBox="0 0 1136 292" style="width:100%;height:auto"></svg>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px">
+      <div class="card"><h3>Daily · 15 min</h3><p>As 3 áreas olham o quadro: cards vermelhos, colunas no limite de WIP, bloqueios.</p></div>
+      <div class="card"><h3>Semanal · 30 min</h3><p>Líderes revisam funil, tempo por etapa (mediana e p90) e casos em andamento.</p></div>
+      <div class="card"><h3>Mensal · comitê</h3><p>Progresso na meta de -60%, conversão e o Check do ciclo PDCA.</p></div>
+      <div class="card"><h3>Regra do quadro</h3><p>Coluna no limite: ninguém puxa trabalho novo, ajuda a destravar. Desvio recorrente vira 5 porquês.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Limites de WIP e SLAs são proposta inicial, calibrados no primeiro ciclo PDCA</span><span data-n></span></div>
+  <div class="foot"><span>Quadro ilustrativo · limites de WIP e SLAs são proposta inicial, calibrados no primeiro ciclo PDCA</span><span data-n></span></div>
 </section>
 
 <!-- 15 COMUNICAÇÃO -->
@@ -907,15 +900,30 @@ document.getElementById('k-med').textContent=fmt(allConvMed)+'h';
 // ===== Kanban =====
 (function(){
   const s=document.getElementById('kanban');
-  const cols=[['Entrada','robô 24/7','sem WIP','minutos',4,0,true],['Exceções','Atendimento','WIP 10','1h útil',6,1],['Questionário','cliente','sem WIP','24h + lembrete',5,1,true],['Perfil x fundo','Comercial','WIP 8','4h úteis',3,0],['KYC','Risco','WIP 10','mesmo dia',7,2],['Termo','cliente','sem WIP','24h + lembrete',4,1,true],['Liberação','automática','sem WIP','imediata',2,0,true]];
-  const w=156,g=8;
-  cols.forEach((c,i)=>{const x=i*(w+g);const auto=c[6];
-    el('rect',{x,y:0,width:w,height:268,rx:4,fill:auto?'#F6F8F7':C.soft,stroke:C.line},s);
-    el('text',{x:x+12,y:24,'font-size':14,'font-weight':700,fill:C.dark},s,c[0]);
-    el('text',{x:x+12,y:42,'font-size':11.5,fill:C.muted},s,c[1]);
-    el('text',{x:x+12,y:62,'font-size':11.5,'font-weight':650,fill:c[2].startsWith('WIP')?C.dark:C.muted},s,c[2]);
-    el('text',{x:x+12,y:80,'font-size':11.5,fill:C.muted},s,'SLA '+c[3]);
-    for(let k=0;k<c[4];k++){const yy=92+k*24;const late=k>=c[4]-c[5];if(yy>246)break;el('rect',{x:x+10,y:yy,width:w-20,height:18,rx:4,fill:'#fff',stroke:late?C.alert:C.grey,'stroke-width':late?1.6:1,'data-tip':late?'Card acima do SLA: alerta automático e prioridade na daily':'Solicitação dentro do prazo'},s);el('rect',{x:x+10,y:yy,width:4,height:18,rx:2,fill:late?C.alert:C.brand},s)}
+  const cols=[
+    ['Entrada','robo','','minutos',[['BAT-1002','2 min'],['BAT-1001','5 min']]],
+    ['Exceções','Atendimento','10','1h útil',[['BAT-0994','25 min'],['BAT-0990','40 min'],['BAT-0987','1h20',1]]],
+    ['Questionário','cliente','','24h + lembrete',[['BAT-0981','6h'],['BAT-0975','18h'],['BAT-0962','30h',1]]],
+    ['Perfil x fundo','Comercial','8','4h úteis',[['BAT-0958','1h'],['BAT-0951','3h']]],
+    ['KYC','Risco','10','mesmo dia',[['BAT-0944','2h'],['BAT-0940','5h'],['BAT-0932','ontem',1]]],
+    ['Termo','cliente','','24h + lembrete',[['BAT-0925','10h'],['BAT-0919','26h',1]]],
+    ['Liberação','robo','','imediata',[['BAT-0911','agora']]]];
+  const g=10,w=(1136-6*g)/7,top=C.dark;
+  const kind=o=>o==='robo'?['Robô 24/7',C.brand]:o==='cliente'?['Cliente',C.grey]:[o,C.dark];
+  cols.forEach((c,i)=>{const x=i*(w+g),[lab,col]=kind(c[1]);
+    el('rect',{x,y:0,width:w,height:292,fill:'#F6F7F6'},s);
+    el('rect',{x,y:0,width:w,height:4,fill:col},s);
+    el('text',{x:x+12,y:28,'font-size':14,'font-weight':700,fill:C.dark},s,c[0]);
+    el('text',{x:x+12,y:46,'font-size':11.5,fill:C.muted},s,lab);
+    el('text',{x:x+w-12,y:28,'font-size':12,'font-weight':700,'text-anchor':'end',fill:C.muted},s,`${c[4].length}`);
+    c[4].forEach((k,j)=>{const y=62+j*52,late=k[2];const cg=el('g',{'data-tip':late?`${k[0]}: acima do SLA, alerta automático`:`${k[0]}: ${k[1]} nesta etapa`},s);
+      el('rect',{x:x+8,y,width:w-16,height:44,fill:'#fff',stroke:late?C.alert:'#E2E6E4','stroke-width':late?1.3:1},cg);
+      el('rect',{x:x+8,y,width:3,height:44,fill:late?C.alert:col},cg);
+      el('text',{x:x+20,y:y+19,'font-size':12,'font-weight':650,fill:C.ink},cg,k[0]);
+      el('text',{x:x+20,y:y+35,'font-size':11,fill:late?C.alert:C.muted,'font-weight':late?650:400},cg,late?`${k[1]} · SLA estourado`:k[1])});
+    el('line',{x1:x+12,x2:x+w-12,y1:250,y2:250,stroke:'#E2E6E4'},s);
+    el('text',{x:x+12,y:270,'font-size':11,fill:C.muted},s,c[2]===''?'sem limite de WIP':`WIP máx. ${c[2]}`);
+    el('text',{x:x+12,y:285,'font-size':11,fill:C.muted},s,`SLA ${c[3]}`);
   });
 })();
 
