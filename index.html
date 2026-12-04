@@ -262,6 +262,28 @@ svg [data-step]:hover rect{filter:drop-shadow(0 6px 10px rgba(41,41,41,.15))}
 #nav .fs-btn{width:auto;padding:0 12px;font-size:12.5px}
 .slide:not(.cover){background:linear-gradient(180deg,#fff 0,#fff 85%,#FBFCFB 100%)}
 </style>
+<style>
+.slide{user-select:none;-webkit-user-select:none}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:16px;flex:1;min-height:0}
+.mcard{position:relative;background:#FAFBFA;border:1px solid #E4E8E6;border-top:4px solid var(--grey);padding:14px 16px 14px;display:flex;flex-direction:column;gap:6px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
+.mcard.o1{border-top-color:var(--brand)}.mcard.o2{border-top-color:#C6EC82}.mcard.o3{border-top-color:var(--grey)}
+.mcard:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(41,41,41,.10);border-color:#CDD3D0}
+.mtop{display:flex;justify-content:space-between;align-items:center}
+.mnum{font-family:'ManropeE',sans-serif;font-weight:800;font-size:13px;background:var(--brand-dark);color:var(--brand);padding:3px 8px;border-radius:3px;letter-spacing:.04em}
+.monda{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mcard h4{font-family:'ManropeE',sans-serif;font-size:17px;font-weight:800;color:var(--brand-dark);line-height:1.25;margin-top:4px}
+.mcard p{font-size:13.5px;line-height:1.5;color:var(--ink);flex:1}
+.matk{font-size:12.5px;font-weight:700;color:var(--alert);background:var(--alert-soft);padding:5px 8px;border-radius:3px}
+.mhow{font-size:12px;color:var(--muted)}
+.mhow:before{content:"Como: ";font-weight:700;color:var(--brand-dark)}
+.mcard.hl{background:var(--brand-dark);border-color:var(--brand-dark);border-top-color:var(--brand)}
+.mcard.hl h4,.mcard.hl p{color:#fff}.mcard.hl .mnum{background:var(--brand);color:var(--brand-dark)}.mcard.hl .monda{color:var(--brand)}
+.mcard.hl .mhow{color:#C9CFCC}.mcard.hl .mhow:before{color:var(--brand)}
+.mcard.hl .matk{background:rgba(210,87,63,.22);color:#FFB4A3}
+.mgo{margin-top:4px;align-self:flex-start;background:var(--brand);color:var(--brand-dark);border:0;font-family:inherit;font-weight:700;font-size:12px;padding:6px 10px;border-radius:3px;cursor:pointer}
+.mgo:hover{filter:brightness(1.07)}
+@media print{.mgo{display:none}}
+</style>
 </head>
 <body>
 <div id="progress"></div>
@@ -466,22 +488,59 @@ svg [data-step]:hover rect{filter:drop-shadow(0 6px 10px rgba(41,41,41,.15))}
   <img class="logo" data-logo alt="">
   <div class="kicker">Q3 · Melhorias no fluxo</div>
   <h2>Validar na entrada e deixar as pessoas só com as exceções</h2>
-  <div class="body">
-    <table>
-      <thead><tr><th style="width:44px">#</th><th>Melhoria</th><th style="width:300px">Ataca</th><th style="width:220px">Como</th></tr></thead>
-      <tbody>
-        <tr style="background:#F3F4F3"><td><span class="tag" style="background:var(--brand-dark);color:#fff">M1</span></td><td><b>Validação automática de documento e dados logo após o envio, com pedido de correção imediato e específico</b> <span class="tag g">detalhada no slide 15</span></td><td>60% de divergência, 168 abandonos, 20h de espera</td><td>Low-code + leitura de documento com IA</td></tr>
-        <tr><td><span class="tag">M2</span></td><td>Salvamento automático do progresso no chatbot do site</td><td>Reinícios e possíveis duplicatas</td><td>Configuração do chatbot</td></tr>
-        <tr><td><span class="tag">M3</span></td><td>Pedidos direto para a XPTO; correções pelo app ou área do cliente, nunca por e-mail pessoal</td><td>Triagem, busca, redigitação, LGPD</td><td>Integração low-code ou RPA</td></tr>
-        <tr><td><span class="tag">M4</span></td><td>Questionário de perfil no próprio onboarding, com checagem automática perfil x fundo</td><td>23h de espera, 82 abandonos</td><td>Regra no formulário</td></tr>
-        <tr><td><span class="tag">M5</span></td><td>KYC em paralelo ao perfil, com pré-análise automática e decisão humana</td><td>15 min por caso, lote diário</td><td>Low-code + consultas automatizadas</td></tr>
-        <tr><td><span class="tag">M6</span></td><td>Termo gerado por template, aviso automático e liberação automática após o aceite</td><td>19h de espera, 10 min do vendedor por caso</td><td>Workflow da XPTO</td></tr>
-        <tr><td><span class="tag">M7</span></td><td>Lembretes automáticos para correção, questionário e termo parados</td><td>Abandono por esquecimento</td><td>Push e chatbot</td></tr>
-        <tr><td><span class="tag">M8</span></td><td>Painel de fila e tempo por etapa, com SLA</td><td>Falta de gestão</td><td>Looker Studio ou Power BI</td></tr>
-      </tbody>
-    </table>
+  <div class="body" style="flex-direction:column;gap:14px">
+    <div class="mgrid">
+      <div class="mcard hl o1">
+        <div class="mtop"><span class="mnum">M1</span><span class="monda">Onda 1</span></div>
+        <h4>Validação na entrada</h4><p>IA lê RG e CPF, regras conferem os dados e o cliente é avisado na hora se algo diverge.</p>
+        <div class="matk">60% de divergência · 168 abandonos</div>
+        <div class="mhow">Low-code + leitura com IA</div><button class="mgo" onclick="show(14)">Ver automação detalhada →</button>
+      </div>
+      <div class="mcard o2">
+        <div class="mtop"><span class="mnum">M2</span><span class="monda">Onda 2</span></div>
+        <h4>Salvamento no site</h4><p>O chatbot guarda o progresso se a conexão cai ou o cliente sai da página.</p>
+        <div class="matk">39 reinícios no site</div>
+        <div class="mhow">Configuração do chatbot</div>
+      </div>
+      <div class="mcard o1">
+        <div class="mtop"><span class="mnum">M3</span><span class="monda">Onda 1</span></div>
+        <h4>Fim do e-mail como fila</h4><p>O pedido vai direto para a XPTO; correções voltam pelo app, nunca por e-mail pessoal.</p>
+        <div class="matk">~11 min/caso · risco LGPD</div>
+        <div class="mhow">Integração low-code ou RPA</div>
+      </div>
+      <div class="mcard o2">
+        <div class="mtop"><span class="mnum">M4</span><span class="monda">Onda 2</span></div>
+        <h4>Perfil no onboarding</h4><p>Questionário junto do cadastro, com checagem automática de perfil x fundo.</p>
+        <div class="matk">23h de espera · 82 abandonos</div>
+        <div class="mhow">Regra no formulário</div>
+      </div>
+      <div class="mcard o3">
+        <div class="mtop"><span class="mnum">M5</span><span class="monda">Onda 3</span></div>
+        <h4>KYC assistido</h4><p>Roda em paralelo ao perfil, com pré-análise automática. A decisão continua humana.</p>
+        <div class="matk">15 min/caso · lote diário</div>
+        <div class="mhow">Low-code + consultas</div>
+      </div>
+      <div class="mcard o1">
+        <div class="mtop"><span class="mnum">M6</span><span class="monda">Onda 1</span></div>
+        <h4>Termo e liberação automáticos</h4><p>Termo por template, aviso no app e liberação logo após o aceite.</p>
+        <div class="matk">19h de espera pós-aceite</div>
+        <div class="mhow">Workflow da XPTO</div>
+      </div>
+      <div class="mcard o2">
+        <div class="mtop"><span class="mnum">M7</span><span class="monda">Onda 2</span></div>
+        <h4>Lembretes automáticos</h4><p>Push e chatbot quando correção, questionário ou termo ficam parados.</p>
+        <div class="matk">Abandono por esquecimento</div>
+        <div class="mhow">Push e chatbot</div>
+      </div>
+      <div class="mcard o1">
+        <div class="mtop"><span class="mnum">M8</span><span class="monda">Onda 1</span></div>
+        <h4>Painel com SLA</h4><p>Fila e tempo por etapa visíveis para as três áreas, com alerta de atraso.</p>
+        <div class="matk">Nenhum indicador hoje</div>
+        <div class="mhow">Looker Studio ou Power BI</div>
+      </div>
+    </div>
   </div>
-  <div class="foot"><span>Efeito esperado: todas as áreas abaixo de 100% de ocupação e mediana entre 30h e 40h (estimativa a validar no piloto)</span><span data-n></span></div>
+  <div class="foot"><span>Faixa no topo = onda do roadmap: verde forte (onda 1), verde claro (onda 2), cinza (onda 3) · efeitos estimados, a validar no piloto</span><span data-n></span></div>
 </section>
 
 <!-- 11 PRIORIZAÇÃO -->
