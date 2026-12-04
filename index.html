@@ -785,14 +785,13 @@ document.getElementById('k-med').textContent=fmt(allConvMed)+'h';
     el('line',{x1:lx-8,x2:lx-8,y1:y0,y2:bottom,stroke:C.line},s);
     const defs=el('defs',{},s);[['ar',C.muted],['ar2',C.alert]].forEach(m=>{const mk=el('marker',{id:m[0],viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'},defs);el('path',{d:'M0 0L10 5L0 10z',fill:m[1]},mk)});
     let xs;const line={fill:'none',stroke:'#8C9590','stroke-width':1.5,'marker-end':'url(#ar)'};
+    const route=(i,j)=>{const a=F.steps[i],b=F.steps[j],x1=xs[i]+W/2,ya=cy(a[0]),xb=xs[j],yc=cy(b[0]);if(a[0]===b[0])return `M${x1} ${ya}H${xb-W/2}`;const yb=yc>ya?yc-H/2:yc+H/2;return `M${x1} ${ya}H${xb}V${yb}`};
     if(k==='asis'){const sp=(1136-lx-W-14)/8;xs=F.steps.map((_,i)=>lx+W/2+6+i*sp);
-      for(let i=0;i<F.steps.length-1;i++){const a=F.steps[i],b=F.steps[i+1];const x1=xs[i]+W/2,x2=xs[i+1]-W/2,xm=(x1+x2)/2;el('path',Object.assign({d:`M${x1} ${cy(a[0])}H${xm}V${cy(b[0])}H${x2}`},line),s)}
-      el('path',{d:`M${xs[1]} ${cy(1)-H/2}V${cy(0)+H/2+16}H${xs[0]}V${cy(0)+H/2}`,fill:'none',stroke:C.alert,'stroke-width':1.6,'stroke-dasharray':'5 4','marker-end':'url(#ar2)'},s);
-      el('text',{x:xs[0]-W/2,y:cy(0)+H/2+32,'font-size':12,fill:C.alert,'font-weight':700},s,'60% volta');
+      for(let i=0;i<F.steps.length-1;i++)el('path',Object.assign({d:route(i,i+1)},line),s);
+      const ly=cy(1);el('path',{d:`M${xs[1]-W/2} ${ly}H${xs[0]}V${cy(0)+H/2}`,fill:'none',stroke:C.alert,'stroke-width':1.6,'stroke-dasharray':'5 4','marker-end':'url(#ar2)'},s);
+      el('text',{x:xs[0]-W/2+4,y:ly+20,'font-size':12,fill:C.alert,'font-weight':700},s,'60% volta');
     }else{const X=[lx+56,lx+200,lx+350,lx+350,lx+510,lx+660,lx+800,lx+930];xs=X;
-      const P=(i,j)=>{const a=F.steps[i],b=F.steps[j];const x1=X[i]+W/2,x2=X[j]-W/2,xm=(x1+x2)/2;return `M${x1} ${cy(a[0])}H${xm}V${cy(b[0])}H${x2}`};
-      [[0,1],[4,5],[5,6],[6,7]].forEach(q=>el('path',Object.assign({d:P(q[0],q[1])},line),s));
-      el('path',Object.assign({d:`M${X[1]+W/2} ${cy(1)}H${X[4]-W/2-24}V${cy(4)}H${X[4]-W/2}`},line),s);
+      [[0,1],[1,4],[4,5],[5,6],[6,7]].forEach(q=>el('path',Object.assign({d:route(q[0],q[1])},line),s));
       [2,3].forEach(j=>el('path',{d:`M${X[1]} ${cy(1)+H/2}V${cy(F.steps[j][0])}H${X[j]-W/2}`,fill:'none',stroke:'#8C9590','stroke-width':1.4,'stroke-dasharray':'4 4','marker-end':'url(#ar)'},s));
       el('text',{x:X[1]+8,y:cy(2)-12,'font-size':12,fill:C.muted},s,'exceção');
     }
