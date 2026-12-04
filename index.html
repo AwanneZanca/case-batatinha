@@ -614,7 +614,7 @@ svg [data-step]:hover rect{filter:drop-shadow(0 6px 10px rgba(41,41,41,.15))}
   <div class="kicker">Q5 · Automação detalhada: M1</div>
   <h2>Um robô valida cada pedido em minutos, 24/7, sem engenharia</h2>
   <div class="body" style="flex-direction:column;gap:14px">
-    <svg id="flow" viewBox="0 0 1150 250" style="width:100%;height:auto"></svg>
+    <svg id="flow" viewBox="0 0 1136 300" style="width:100%;height:auto;flex:none;margin-top:6px"></svg>
     <div style="display:flex;gap:16px">
       <div class="card" style="flex:1"><h3>Ferramenta</h3><p><b>Power Automate</b> (ou n8n/Make) para orquestrar: gatilho de e-mail, conectores e trilha de execução. Cadastro na XPTO por API ou, sem API, por RPA de interface.</p></div>
       <div class="card" style="flex:1"><h3>IA faz sentido? Só onde o dado não é estruturado</h3><p><b>Usa IA</b> para ler RG e CPF e dar nota de legibilidade. <b>Regra</b> para comparar campos e validar CPF: mais barata e auditável. <b>Nunca decide</b> KYC nem recusa caso ambíguo.</p></div>
@@ -1022,13 +1022,32 @@ document.getElementById('k-med').textContent=fmt(allConvMed)+'h';
 
 // ===== Fluxo M1 =====
 (function(){
-  const s=document.getElementById('flow');const defs=el('defs',{},s);const mk=el('marker',{id:'af',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'},defs);el('path',{d:'M0 0L10 5L0 10z',fill:C.muted},mk);
-  const W=150,H=70,y=90;
-  const st=[['E-mail chega em','cadastro@ (gatilho)'],['Extrai dados','e anexos'],['IA lê RG e CPF','+ nota de confiança'],['Regras: CPF válido,','campos e dados batem']];
-  st.forEach((t,i)=>{const x=10+i*190;el('rect',{x,y:y-H/2,width:W,height:H,rx:4,fill:i===2?C.soft:'#fff',stroke:i===2?C.brand:C.grey,'stroke-width':i===2?2:1.2},s);lines(s,x+W/2,y-3,t,{'font-size':13,'text-anchor':'middle',fill:C.ink},16);if(i<3)el('path',{d:`M${x+W} ${y}H${x+190}`,stroke:C.muted,'stroke-width':1.2,'marker-end':'url(#af)'},s)});
-  const out=[['Tudo certo e confiança alta','Cria cadastro na XPTO, arquiva e registra log',C.brand,C.soft],['Divergência clara','Aviso imediato ao cliente dizendo o que corrigir',C.alert,C.alertSoft],['Confiança baixa ou ambíguo','Fila de exceção do Atendimento, já com o motivo',C.muted,'#F3F5F4']];
-  const ox=800,ow=340;out.forEach((o,i)=>{const oy=10+i*80;el('path',{d:`M${10+3*190+W} ${y}H${ox-30}V${oy+33}H${ox}`,fill:'none',stroke:C.muted,'stroke-width':1.2,'marker-end':'url(#af)'},s);el('rect',{x:ox,y:oy,width:ow,height:66,rx:4,fill:o[3],stroke:o[2],'stroke-width':1.5},s);el('text',{x:ox+14,y:oy+25,'font-size':14,'font-weight':700,fill:C.ink},s,o[0]);el('text',{x:ox+14,y:oy+47,'font-size':12.5,fill:C.muted},s,o[1])});
-  el('text',{x:10,y:200,'font-size':13,fill:C.muted},s,'Toda decisão vira uma linha de log: base para o painel, para a auditoria amostral e para a trilha de KYC.');
+  const s=document.getElementById('flow');const defs=el('defs',{},s);const mk=el('marker',{id:'af',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);el('path',{d:'M0 0L10 5L0 10z',fill:'#8C9590'},mk);
+  const st=[['Gatilho','Pedido chega na','caixa cadastro@','Power Automate',0],['Extração','Separa dados do','formulário e anexos','Power Automate',0],['Leitura com IA','Lê RG e CPF e dá','nota de legibilidade','Document AI',1],['Regras','CPF válido, campos','completos, dados batem','Regra determinística',0]];
+  const W=168,H=128,y=44,gap=30;
+  st.forEach((d,i)=>{const x=i*(W+gap),ia=d[4];const g=el('g',{'data-step':i},s);
+    el('rect',{x,y,width:W,height:H,rx:4,fill:ia?C.soft:'#fff',stroke:ia?C.brand:'#D5DBD8','stroke-width':ia?2:1.2},g);
+    el('circle',{cx:x+22,cy:y+24,r:12,fill:ia?C.brand:C.dark},g);el('text',{x:x+22,y:y+28.5,'font-size':12,'font-weight':800,'text-anchor':'middle',fill:ia?C.dark:'#fff'},g,String(i+1));
+    el('text',{x:x+42,y:y+29,'font-size':15,'font-weight':800,fill:C.dark},g,d[0]);
+    lines(g,x+16,y+58,[d[1],d[2]],{'font-size':12.5,fill:C.ink},17);
+    el('rect',{x:x+16,y:y+H-32,width:W-32,height:20,rx:3,fill:ia?'#fff':'#F2F4F3'},g);
+    el('text',{x:x+W/2,y:y+H-18,'font-size':11,'font-weight':700,'text-anchor':'middle',fill:C.muted},g,d[3]);
+    if(ia){el('rect',{x:x+W/2-58,y:y-24,width:116,height:20,rx:10,fill:C.brand},s);el('text',{x:x+W/2,y:y-10,'font-size':11,'font-weight':800,'text-anchor':'middle',fill:C.dark},s,'único ponto com IA')}
+    if(i<3)el('path',{d:`M${x+W+4} ${y+H/2}H${x+W+gap-4}`,stroke:'#8C9590','stroke-width':1.6,'marker-end':'url(#af)'},s)});
+  // decisão
+  const dx=4*(W+gap)-gap+48,dy=y+H/2;el('path',{d:`M${dx-48+4} ${dy}H${dx-26}`,stroke:'#8C9590','stroke-width':1.6,'marker-end':'url(#af)'},s);
+  el('polygon',{points:`${dx-24},${dy} ${dx},${dy-24} ${dx+24},${dy} ${dx},${dy+24}`,fill:'#fff',stroke:C.dark,'stroke-width':1.6},s);el('text',{x:dx,y:dy+4,'font-size':11,'font-weight':800,'text-anchor':'middle',fill:C.dark},s,'?');
+  const out=[['Tudo certo, confiança alta','Cadastra na XPTO e arquiva','meta: ≥ 60% sem toque humano',C.brand,C.soft],['Divergência clara','Avisa o cliente na hora, pelo app','meta: aviso em minutos',C.alert,C.alertSoft],['Confiança baixa ou ambíguo','Fila de exceção, já com o motivo','guardrail: < 30% dos casos','#8C9590','#F3F5F4']];
+  const ox=dx+56,ow=1136-ox,oh=60;
+  out.forEach((o,i)=>{const oy=y+H/2-oh/2+(i-1)*(oh+12);const yy=oy+oh/2;
+    el('path',{d:`M${dx+24} ${dy}H${dx+36}V${yy}H${ox-3}`,fill:'none',stroke:'#8C9590','stroke-width':1.4,'marker-end':'url(#af)'},s);
+    const g=el('g',{'data-step':10+i},s);el('rect',{x:ox,y:oy,width:ow,height:oh,rx:4,fill:o[4],stroke:o[3],'stroke-width':1.4},g);el('rect',{x:ox,y:oy,width:5,height:oh,fill:o[3]},g);
+    el('text',{x:ox+16,y:oy+21,'font-size':13.5,'font-weight':800,fill:C.dark},g,o[0]);el('text',{x:ox+16,y:oy+38,'font-size':12,fill:C.ink},g,o[1]);el('text',{x:ox+16,y:oy+53,'font-size':11,'font-weight':700,fill:C.muted},g,o[2])});
+  // camada de log
+  const ly=258;el('rect',{x:0,y:ly,width:1136,height:36,rx:4,fill:'#F4F6F5',stroke:'#D5DBD8','stroke-dasharray':'5 4'},s);
+  el('text',{x:16,y:ly+23,'font-size':12,'font-weight':800,fill:C.dark,'letter-spacing':'.06em'},s,'LOG DE DECISÕES');
+  el('text',{x:150,y:ly+23,'font-size':12.5,fill:C.ink},s,'Cada passo grava data, motivo e nota de confiança  →  painel de SLA  ·  auditoria amostral diária  ·  trilha de KYC');
+  for(let i=0;i<4;i++){const x=i*(W+gap)+W/2;el('line',{x1:x,x2:x,y1:y+H,y2:ly,stroke:'#C9D0CC','stroke-dasharray':'2 3'},s)}
 })();
 
 // ===== PDCA =====
