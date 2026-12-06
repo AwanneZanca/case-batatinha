@@ -346,6 +346,33 @@ h2{font-size:26px!important}
 .mcard.o2,.mcard.o3{border-top-color:var(--brand)!important}
 .slide:not(.cover) .card p{font-size:15px;line-height:1.5}
 .slide:not(.cover) .card h3{margin-bottom:6px}
+.q9t{width:100%;border-collapse:collapse;font-size:14.5px}
+.q9t th{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;text-align:left;padding:8px 12px;background:#F3F5F4;border-bottom:1px solid var(--line)}
+.q9t td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.q9t th.c,.q9t td.c{text-align:center}
+.q9t tr.hl td{background:#F6FBEC}
+.q9t tr.hl td.fator{box-shadow:inset 4px 0 0 var(--brand)}
+.q9t .pair{display:flex;justify-content:space-between;gap:12px;max-width:210px;line-height:1.55}
+.q9t .pair span{color:var(--muted)}
+.q9t .why{font-size:13.5px;line-height:1.4}
+.q9t .why .pill{margin-right:6px}
+.q9t tr:not(.hl) .why{color:var(--muted)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.5}
+.pill.sim{background:var(--brand-dark);color:#fff}
+.pill.nao{background:#EEF1EF;color:var(--muted)}
+.pill.dest{background:var(--brand);color:var(--brand-dark)}
+.q9b{display:flex;gap:28px;align-items:stretch}
+.q9b .hourt{flex:0 0 500px;font-size:14.5px}
+.q9txt{flex:1;background:#F8FAF7;border:1px solid var(--line);border-radius:4px;padding:14px 18px}
+.q9txt h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-dark);margin-bottom:6px}
+.q9txt p{font-size:15px;line-height:1.5}
+.q9t td{padding:6px 12px}
+.q9t .pair{max-width:none;line-height:1.45}
+.q9t .pair span{white-space:nowrap}
+.q9t td.fator{width:165px}
+.q9t .why{width:270px}
+.q9b .hourt td,.q9b .hourt th{padding-top:5px!important;padding-bottom:5px!important}
+.q9txt{padding:12px 18px}
 </style>
 </head>
 <body>
@@ -595,14 +622,19 @@ h2{font-size:26px!important}
   <img class="logo" data-logo alt="">
   <div class="kicker">Q9 · O que afeta conversão e tempo</div>
   <h2>Canal, reinício e horário afetam a conversão ou o tempo até o cadastro?</h2>
-  <div class="body" style="flex-direction:column;gap:22px">
-    <table class="tight" style="font-size:15px"><thead><tr><th>Fator</th><th>% que chega à 1ª aplicação</th><th>Afeta conversão?</th><th>Horas até o cadastro (mediana)</th><th>Afeta tempo?</th><th>Destacaria? Por quê</th></tr></thead><tbody><tr><td><b>Divergência na conferência</b></td><td style="white-space:nowrap">Com divergência <b>56%</b><br>Sem divergência <b>79%</b></td><td><b>Sim</b></td><td style="white-space:nowrap">Com divergência <b>20,5h</b><br>Sem divergência <b>2,1h</b></td><td><b>Sim</b></td><td style="font-size:13.5px"><b style="color:var(--alert)">Sim</b>: é o que faz perder leads</td></tr><tr><td><b>Horário da solicitação</b></td><td style="white-space:nowrap">Fora do horário <b>67%</b><br>Dentro do horário <b>64%</b></td><td><span style="color:var(--muted)">Não</span></td><td style="white-space:nowrap">Fora do horário <b>19,3h</b><br>Dentro do horário <b>9,9h</b></td><td><b>Sim</b></td><td style="font-size:13.5px"><b style="color:var(--alert)">Sim</b>: atrasa o cadastro porque as correções só são lidas às 8h e às 18h</td></tr><tr><td><b>Reinício do cadastro</b></td><td style="white-space:nowrap">Reiniciou <b>54%</b><br>Não reiniciou <b>66%</b></td><td><span style="color:var(--muted)">Não</span></td><td style="white-space:nowrap">Reiniciou <b>39,1h</b><br>Não reiniciou <b>14,8h</b></td><td><b>Sim</b></td><td style="font-size:13.5px"><span style="color:var(--muted)">Não</span>: só 39 casos</td></tr><tr><td><b>Canal</b></td><td style="white-space:nowrap">Site <b>66%</b><br>App <b>65%</b></td><td><span style="color:var(--muted)">Não</span></td><td style="white-space:nowrap">Site <b>16,5h</b><br>App <b>12,7h</b></td><td><b>Sim</b></td><td style="font-size:13.5px"><span style="color:var(--muted)">Não</span>: diferença pequena</td></tr></tbody></table>
-    <div style="display:flex;gap:32px;align-items:flex-start">
-      <table class="tight" style="font-size:15px;flex:0 0 520px"><thead><tr><th>Hora em que o cadastro entra na XPTO</th><th class="n">Com divergência</th><th class="n">Sem divergência</th></tr></thead>
+  <div class="body" style="flex-direction:column;gap:18px">
+    <table class="q9t">
+      <thead><tr><th>Fator</th><th>% que chega à 1ª aplicação</th><th class="c">Afeta a conversão?</th><th>Horas até o cadastro (mediana)</th><th class="c">Afeta o tempo?</th><th>Destaque</th></tr></thead>
+      <tbody><tr class="hl"><td class="fator"><b>Divergência na conferência</b></td><td><div class="pair"><span>Com divergência</span><b>56%</b></div><div class="pair"><span>Sem divergência</span><b>79%</b></div></td><td class="c"><span class="pill sim">Sim</span></td><td><div class="pair"><span>Com divergência</span><b>20,5h</b></div><div class="pair"><span>Sem divergência</span><b>2,1h</b></div></td><td class="c"><span class="pill sim">Sim</span></td><td class="why"><span class="pill dest">Destaco</span><span>É o que faz perder leads</span></td></tr><tr class="hl"><td class="fator"><b>Horário da solicitação</b></td><td><div class="pair"><span>Fora do horário</span><b>67%</b></div><div class="pair"><span>Dentro do horário</span><b>64%</b></div></td><td class="c"><span class="pill nao">Não</span></td><td><div class="pair"><span>Fora do horário</span><b>19,3h</b></div><div class="pair"><span>Dentro do horário</span><b>9,9h</b></div></td><td class="c"><span class="pill sim">Sim</span></td><td class="why"><span class="pill dest">Destaco</span><span>Atrasa o cadastro: correções só são lidas às 8h e às 18h</span></td></tr><tr class=""><td class="fator"><b>Reinício do cadastro</b></td><td><div class="pair"><span>Reiniciou</span><b>54%</b></div><div class="pair"><span>Não reiniciou</span><b>66%</b></div></td><td class="c"><span class="pill nao">Não</span></td><td><div class="pair"><span>Reiniciou</span><b>39,1h</b></div><div class="pair"><span>Não reiniciou</span><b>14,8h</b></div></td><td class="c"><span class="pill sim">Sim</span></td><td class="why"><span>Só 39 casos</span></td></tr><tr class=""><td class="fator"><b>Canal</b></td><td><div class="pair"><span>Site</span><b>66%</b></div><div class="pair"><span>App</span><b>65%</b></div></td><td class="c"><span class="pill nao">Não</span></td><td><div class="pair"><span>Site</span><b>16,5h</b></div><div class="pair"><span>App</span><b>12,7h</b></div></td><td class="c"><span class="pill sim">Sim</span></td><td class="why"><span>Diferença pequena</span></td></tr></tbody>
+    </table>
+    <div class="q9b">
+      <table class="tight hourt">
+        <thead><tr><th>Hora em que o cadastro entra na XPTO</th><th class="n">Com divergência</th><th class="n">Sem divergência</th></tr></thead>
         <tbody><tr><td><b>8h</b></td><td class="n"><b style="color:var(--alert)">236</b></td><td class="n">62</td></tr>
         <tr><td><b>9h a 17h</b></td><td class="n"><b>0</b></td><td class="n">326</td></tr>
-        <tr><td><b>18h</b></td><td class="n"><b style="color:var(--alert)">196</b></td><td class="n">0</td></tr></tbody></table>
-      <p style="font-size:15.5px;line-height:1.5;padding-top:6px"><b>Por que o horário pesa:</b> todo pedido com divergência só entra na Plataforma XPTO às 8h ou às 18h, os dois horários em que o Atendimento lê os e-mails de correção. Quem pede fora do horário espera a próxima leitura.</p>
+        <tr><td><b>18h</b></td><td class="n"><b style="color:var(--alert)">196</b></td><td class="n">0</td></tr></tbody>
+      </table>
+      <div class="q9txt"><h3>Por que o horário pesa</h3><p>Todo pedido com divergência só entra na Plataforma XPTO às 8h ou às 18h, os dois horários em que o Atendimento lê os e-mails de correção. Quem pede fora do horário espera a próxima leitura.</p></div>
     </div>
     <div class="callout" style="font-size:15px;padding:10px 18px"><b>Hipótese validada com a base:</b> a divergência na conferência é o principal motivo de perda de leads.</div>
   </div>
